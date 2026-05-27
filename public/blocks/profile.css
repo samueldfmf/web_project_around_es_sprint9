@@ -37,13 +37,40 @@
   max-width: 373px;
 }
 
+.profile__image-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-right: 29px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
 .profile__image {
   width: 120px;
   height: 120px;
   border-radius: 50%;
   object-fit: cover;
   background-position: center;
-  margin-right: 29px;
+}
+
+.profile__avatar-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8) url("../images/edit-icon.svg") center no-repeat;
+  background-size: 26px 26px;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.profile__image-wrapper:hover .profile__avatar-button {
+  opacity: 1;
 }
 
 .profile__add-button {
@@ -120,7 +147,7 @@
     max-width: 282px;
   }
 
-  .profile__image {
+  .profile__image-wrapper {
     margin-right: 0;
   }
 
