@@ -14,7 +14,9 @@
     "./src/components/Popup.ts",
     "./src/components/PopupWithImage.ts",
     "./src/components/PopupWithForm.ts",
+    "./src/components/PopupWithConfirmation.ts",
     "./src/components/UserInfo.ts",
+    "./src/components/Api.ts",
     "./src/index.ts"
   ]
 }
