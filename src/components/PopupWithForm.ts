@@ -4,6 +4,7 @@ class PopupWithForm extends Popup {
   private _formElement: HTMLFormElement;
   private _inputList: HTMLInputElement[];
   private _handleFormSubmit: FormSubmitHandler;
+  private _submitButton: HTMLButtonElement;
 
   constructor(popupSelector: string, handleFormSubmit: FormSubmitHandler) {
     super(popupSelector);
@@ -15,6 +16,9 @@ class PopupWithForm extends Popup {
       this._formElement.querySelectorAll(".popup__input")
     ) as HTMLInputElement[];
     this._handleFormSubmit = handleFormSubmit;
+    this._submitButton = this._formElement.querySelector(
+      ".popup__button"
+    ) as HTMLButtonElement;
   }
 
   private _getInputValues(): Record<string, string> {
@@ -34,6 +38,10 @@ class PopupWithForm extends Popup {
       evt.preventDefault();
       this._handleFormSubmit(this._getInputValues());
     });
+  }
+
+  public setButtonText(text: string): void {
+    this._submitButton.textContent = text;
   }
 
   public close(): void {
