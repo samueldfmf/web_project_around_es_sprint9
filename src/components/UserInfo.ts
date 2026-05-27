@@ -3,20 +3,41 @@ interface UserData {
   description: string;
 }
 
+interface UserApiData {
+  name: string;
+  about: string;
+  avatar: string;
+  _id: string;
+}
+
 interface UserInfoSelectors {
   nameSelector: string;
   descriptionSelector: string;
+  avatarSelector: string;
 }
 
 class UserInfo {
   private _nameElement: HTMLElement;
   private _descriptionElement: HTMLElement;
+  private _avatarElement: HTMLImageElement;
+  private _userId: string = "";
 
-  constructor({ nameSelector, descriptionSelector }: UserInfoSelectors) {
+  constructor({
+    nameSelector,
+    descriptionSelector,
+    avatarSelector,
+  }: UserInfoSelectors) {
     this._nameElement = document.querySelector(nameSelector) as HTMLElement;
     this._descriptionElement = document.querySelector(
       descriptionSelector
     ) as HTMLElement;
+    this._avatarElement = document.querySelector(
+      avatarSelector
+    ) as HTMLImageElement;
+  }
+
+  public getUserId(): string {
+    return this._userId;
   }
 
   public getUserInfo(): UserData {
@@ -29,5 +50,12 @@ class UserInfo {
   public setUserInfo({ name, description }: UserData): void {
     this._nameElement.textContent = name;
     this._descriptionElement.textContent = description;
+  }
+
+  public setUserData(data: UserApiData): void {
+    this._userId = data._id;
+    this._nameElement.textContent = data.name;
+    this._descriptionElement.textContent = data.about;
+    this._avatarElement.src = data.avatar;
   }
 }
