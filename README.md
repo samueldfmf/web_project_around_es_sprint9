@@ -37,11 +37,8 @@ In this version of the project, the application was refactored using Object-Orie
 - `public/blocks/` → CSS block styles
 - `public/images/` → project images
 
-## Live Project
 
-You can view the project here:  
-https://rodrigomurob1997-coder.github.io/web_project_around_es/
 
 ## Author
 
-Rodrigo Muro Barajas
+samuel david guerrero pedroza
